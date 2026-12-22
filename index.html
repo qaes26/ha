@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إلى ريم.. كل عام وإنتِ روحي ❤️</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cairo & Tajawal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* إعدادات الألوان والخط الأساسي */
+        :root {
+            --bg-black: #000000;
+            --text-warm: #fff5f2;
+            --rose-gold: #e8b4b8;
+            --rose-gold-glow: rgba(232, 180, 184, 0.5);
+            --soft-gold: #f3d5b5;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-black);
+            color: var(--text-warm);
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            overflow: hidden;
+        }
+
+        /* خلفية الذرات الذهبية والوردية */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* توهج النصوص */
+        .glow-text {
+            text-shadow: 0 0 12px var(--rose-gold-glow), 0 0 28px rgba(243, 213, 181, 0.22);
+        }
+
+        .glow-rose {
+            color: var(--rose-gold);
+            text-shadow: 0 0 16px rgba(232, 180, 184, 0.65), 0 0 36px rgba(232, 180, 184, 0.28);
+        }
+
+        /* مؤشر الآلة الكاتبة */
+        .cursor {
+            display: inline-block;
+            width: 2.5px;
+            height: 1.15em;
+            background-color: var(--rose-gold);
+            margin-right: 5px;
+            vertical-align: middle;
+            box-shadow: 0 0 10px var(--rose-gold), 0 0 18px var(--soft-gold);
+            animation: blink 0.85s infinite ease-in-out;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* زر البدء والإعادة */
+        .minimal-btn {
+            background: rgba(232, 180, 184, 0.09);
+            border: 1px solid rgba(232, 180, 184, 0.38);
+            color: var(--text-warm);
+            backdrop-filter: blur(8px);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 0 22px rgba(232, 180, 184, 0.14);
+        }
+
+        .minimal-btn:hover, .minimal-btn:active {
+            background: rgba(232, 180, 184, 0.22);
+            border-color: rgba(232, 180, 184, 0.8);
+            box-shadow: 0 0 32px rgba(232, 180, 184, 0.38);
+            transform: scale(1.03);
+        }
+
+        /* أزرار التحكم بالصوت في الزاوية */
+        .corner-control {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(232, 180, 184, 0.22);
+            color: rgba(255, 245, 242, 0.82);
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+
+        .corner-control:hover, .corner-control:active {
+            background: rgba(232, 180, 184, 0.18);
+            border-color: rgba(232, 180, 184, 0.65);
+            color: var(--text-warm);
+            box-shadow: 0 0 16px rgba(232, 180, 184, 0.25);
+        }
+
+        /* بطاقات الوعود المتوهجة */
+        .promise-card {
+            background: linear-gradient(135deg, rgba(232, 180, 184, 0.07) 0%, rgba(243, 213, 181, 0.04) 100%);
+            border: 1px solid rgba(232, 180, 184, 0.22);
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(232, 180, 184, 0.05);
+            backdrop-filter: blur(6px);
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
+        }
+
+        .promise-card.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .promise-card:hover {
+            border-color: rgba(232, 180, 184, 0.5);
+        }
+
+        /* تأثيرات الانتقال بين الشاشات */
+        .fade-screen {
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .hidden-screen {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(14px);
+        }
+
+        .visible-screen {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        /* نبض ناعم للقلب */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(232, 180, 184, 0.4)); }
+            50% { transform: scale(1.13); filter: drop-shadow(0 0 14px rgba(232, 180, 184, 0.85)); }
+        }
+
+        .heart-pulse {
+            display: inline-block;
+            animation: softPulse 2.4s infinite ease-in-out;
+        }
+
+        /* إخفاء شريط التمرير مع السماح بالتمرير في الشاشات الصغيرة */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-screen w-full select-none">
+
+    <!-- خلفية الذرات الذهبية والوردية المتطايرة -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ملف الصوت المدمج مباشرة باسم song3.mp3.m4a لرفعه على GitHub Pages -->
+    <audio id="voiceAudio" src="song3.mp3.m4a" preload="auto"></audio>
+
+    <!-- أزرار تحكم بسيطة بالصوت في الزاوية (تظهر بعد بدء الرحلة) -->
+    <div id="audio-controls" class="fixed top-5 left-5 z-30 flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-700">
+        <!-- زر تشغيل / إيقاف مؤقت -->
+        <button id="play-pause-btn" class="corner-control rounded-full w-10 h-10 flex items-center justify-center cursor-pointer" title="تشغيل / إيقاف مؤقت" aria-label="تشغيل أو إيقاف الصوت">
+            <!-- أيقونة الإيقاف المؤقت -->
+            <svg id="icon-pause" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+            </svg>
+            <!-- أيقونة التشغيل -->
+            <svg id="icon-play" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+            </svg>
+        </button>
+
+        <!-- زر كتم / إلغاء كتم الصوت -->
+        <button id="mute-btn" class="corner-control rounded-full w-10 h-10 flex items-center justify-center cursor-pointer" title="كتم / تفعيل الصوت" aria-label="كتم أو تفعيل الصوت">
+            <!-- أيقونة الصوت شغال -->
+            <svg id="icon-unmuted" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+            </svg>
+            <!-- أيقونة الصوت مكتوم -->
+            <svg id="icon-muted" class="w-4 h-4 hidden text-[#e8b4b8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" d="M23 9l-6 6M17 9l6 6"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="relative z-10 w-full max-w-2xl px-6 sm:px-10 flex flex-col items-center justify-center min-h-screen text-center">
+
+        <!-- 1. شاشة البداية -->
+        <section id="intro-screen" class="fade-screen visible-screen absolute inset-0 flex flex-col items-center justify-center px-6">
+            <div class="mb-10 flex flex-col items-center gap-3">
+                <span class="text-xs sm:text-sm tracking-widest text-[#e8b4b8]/75 font-light">قصة حب صغيرة.. لـ</span>
+                <h1 class="text-4xl sm:text-5xl font-bold glow-rose tracking-wide">
+                    ريم <span class="heart-pulse text-3xl sm:text-4xl">❤️</span>
+                </h1>
+            </div>
+
+            <button id="start-btn" class="minimal-btn rounded-full px-10 py-4 text-lg sm:text-xl font-medium tracking-wide cursor-pointer">
+                ابدأ الرحلة
+            </button>
+        </section>
+
+        <!-- 2. شاشة القصة (الآلة الكاتبة) -->
+        <section id="story-screen" class="fade-screen hidden-screen absolute inset-0 flex flex-col items-center justify-center px-6 sm:px-10">
+            <div class="min-h-[150px] flex items-center justify-center w-full max-w-xl">
+                <p id="typewriter-output" class="text-2xl sm:text-3xl md:text-4xl font-light leading-relaxed sm:leading-loose glow-text text-center" aria-live="polite"></p>
+            </div>
+            <!-- شريط تقدم ناعم -->
+            <div class="w-36 h-[1.5px] bg-white/10 mt-10 overflow-hidden rounded-full">
+                <div id="story-progress" class="h-full bg-[#e8b4b8]/80 transition-all duration-700 ease-out" style="width: 0%;"></div>
+            </div>
+        </section>
+
+        <!-- 3. شاشة الوعود والنهاية -->
+        <section id="promises-screen" class="fade-screen hidden-screen absolute inset-0 flex flex-col items-center justify-start sm:justify-center px-5 sm:px-8 overflow-y-auto no-scrollbar py-20">
+            <div class="w-full max-w-xl flex flex-col items-center">
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-semibold glow-rose mb-7 sm:mb-9 flex items-center gap-2">
+                    <span>وعودي إلِك يا ريم</span>
+                    <span class="heart-pulse">❤️</span>
+                </h2>
+
+                <!-- بطاقات الوعود المتوهجة -->
+                <div id="promises-container" class="flex flex-col gap-4 w-full text-center mb-10">
+                    <!-- تُضاف البطاقات هنا تدريجياً -->
+                </div>
+
+                <!-- زر إعادة الرحلة -->
+                <div id="final-actions" class="opacity-0 transition-opacity duration-1000 pb-6">
+                    <button id="replay-btn" class="minimal-btn rounded-full px-8 py-3 text-base sm:text-lg font-medium flex items-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        <span>إعادة الرحلة</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        /* =========================================================
+           1. نصوص القصة والوعود
+           ========================================================= */
+        const storyLines = [
+            "بيوم من الأيام...",
+            "كنت منزل مادة في الجامعة",
+            "وبنت بعثتلي بتسألني عن سؤال عن المادة...",
+            "واسمها ريم.",
+            "من يومها لهسا...",
+            "وهي صارت أغلى إنسانة على روحي.",
+            "سميتها قطتي...",
+            "سميتها روحي...",
+            "سميتها عمري...",
+            "سميتها حياتي.",
+            "تشاركنا مع بعض كل رحلة هاي الجامعة...",
+            "وراح ما زلنا نتشارك كل هاي الرحلة مع بعض.",
+            "اليوم عيد ميلادها...",
+            "جعل كل عام وأنتِ بألف ألف خير يا روحي."
+        ];
+
+        const promiseCards = [
+            "أوعدك أبقى دايماً سندك وأمانك، وأول حدا تفرحي معه وأول حدا يساندك.",
+            "أوعدك إنو هاي الرحلة اللي بلشت بسؤال عن مادة، ما تخلص أبداً إلا وإحنا محققين كل أحلامنا مع بعض.",
+            "أوعدك تبقى ضحكتك هي أولويتي، وقلبك هو بيتي اللي ما إلي غيره.",
+            "كل عام وأنتِ قطتي، وروحي، وعمري، وحياتي.. كل عام وأنتِ بألف خير يا ريم."
+        ];
+
+        /* =========================================================
+           2. عناصر الواجهة (DOM)
+           ========================================================= */
+        const introScreen = document.getElementById('intro-screen');
+        const storyScreen = document.getElementById('story-screen');
+        const promisesScreen = document.getElementById('promises-screen');
+
+        const startBtn = document.getElementById('start-btn');
+        const replayBtn = document.getElementById('replay-btn');
+        const typewriterOutput = document.getElementById('typewriter-output');
+        const storyProgress = document.getElementById('story-progress');
+        const promisesContainer = document.getElementById('promises-container');
+        const finalActions = document.getElementById('final-actions');
+
+        const voiceAudio = document.getElementById('voiceAudio');
+        const audioControls = document.getElementById('audio-controls');
+        const playPauseBtn = document.getElementById('play-pause-btn');
+        const iconPause = document.getElementById('icon-pause');
+        const iconPlay = document.getElementById('icon-play');
+        const muteBtn = document.getElementById('mute-btn');
+        const iconUnmuted = document.getElementById('icon-unmuted');
+        const iconMuted = document.getElementById('icon-muted');
+
+        let currentRunId = 0;
+
+        /* دالة الانتظار المساعدة */
+        const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+        /* =========================================================
+           3. تحديث أيقونات التحكم بالصوت
+           ========================================================= */
+        function updatePlayPauseUI() {
+            if (voiceAudio.paused) {
+                iconPause.classList.add('hidden');
+                iconPlay.classList.remove('hidden');
+            } else {
+                iconPause.classList.remove('hidden');
+                iconPlay.classList.add('hidden');
+            }
+        }
+
+        function updateMuteUI() {
+            if (voiceAudio.muted) {
+                iconUnmuted.classList.add('hidden');
+                iconMuted.classList.remove('hidden');
+            } else {
+                iconUnmuted.classList.remove('hidden');
+                iconMuted.classList.add('hidden');
+            }
+        }
+
+        playPauseBtn.addEventListener('click', () => {
+            if (voiceAudio.paused) {
+                voiceAudio.play().catch(err => console.warn("تعذر تشغيل الصوت:", err));
+            } else {
+                voiceAudio.pause();
+            }
+            updatePlayPauseUI();
+        });
+
+        muteBtn.addEventListener('click', () => {
+            voiceAudio.muted = !voiceAudio.muted;
+            updateMuteUI();
+        });
+
+        voiceAudio.addEventListener('play', updatePlayPauseUI);
+        voiceAudio.addEventListener('pause', updatePlayPauseUI);
+        voiceAudio.addEventListener('ended', updatePlayPauseUI);
+
+        /* =========================================================
+           4. نظام الآلة الكاتبة (Typewriter)
+           ========================================================= */
+        async function typeText(element, text, runId, speed = 64) {
+            element.innerHTML = '';
+            const textSpan = document.createElement('span');
+            const cursorSpan = document.createElement('span');
+            cursorSpan.className = 'cursor';
+            element.appendChild(textSpan);
+            element.appendChild(cursorSpan);
+
+            for (let i = 0; i < text.length; i++) {
+                if (runId !== currentRunId) return false;
+                const char = text[i];
+                textSpan.textContent += char;
+
+                if (char === '.') {
+                    await sleep(speed * 2.2);
+                } else if (char === '،') {
+                    await sleep(speed * 1.8);
+                } else {
+                    await sleep(speed);
+                }
+            }
+            return true;
+        }
+
+        async function eraseText(element, runId, speed = 20) {
+            const textSpan = element.querySelector('span');
+            if (!textSpan) return;
+            let text = textSpan.textContent;
+            while (text.length > 0) {
+                if (runId !== currentRunId) return;
+                text = text.slice(0, -1);
+                textSpan.textContent = text;
+                await sleep(speed);
+            }
+        }
+
+        /* =========================================================
+           5. التنقل بين الشاشات وتسلسل الرحلة
+           ========================================================= */
+        function switchScreen(hideEl, showEl) {
+            hideEl.classList.remove('visible-screen');
+            hideEl.classList.add('hidden-screen');
+            setTimeout(() => {
+                showEl.classList.remove('hidden-screen');
+                showEl.classList.add('visible-screen');
+            }, 450);
+        }
+
+        async function startJourney() {
+            currentRunId++;
+            const runId = currentRunId;
+
+            // إظهار أزرار التحكم بالصوت في الزاوية
+            audioControls.classList.remove('opacity-0', 'pointer-events-none');
+
+            // تشغيل الصوت المدمج تلقائياً عند الضغط على "ابدأ الرحلة"
+            try {
+                voiceAudio.currentTime = 0;
+                await voiceAudio.play();
+            } catch (e) {
+                console.warn("لم يتمكن المتصفح من تشغيل الصوت تلقائياً:", e);
+            }
+            updatePlayPauseUI();
+
+            // الانتقال إلى شاشة القصة
+            if (introScreen.classList.contains('visible-screen')) {
+                switchScreen(introScreen, storyScreen);
+            } else {
+                switchScreen(promisesScreen, storyScreen);
+            }
+
+            storyProgress.style.width = '0%';
+            typewriterOutput.innerHTML = '';
+            promisesContainer.innerHTML = '';
+            finalActions.classList.add('opacity-0');
+
+            await sleep(900);
+            if (runId !== currentRunId) return;
+
+            // عرض جمل القصة واحدة تلو الأخرى
+            for (let i = 0; i < storyLines.length; i++) {
+                if (runId !== currentRunId) return;
+
+                const line = storyLines[i];
+                const progressPercent = ((i + 1) / storyLines.length) * 100;
+                storyProgress.style.width = `${progressPercent}%`;
+
+                const finished = await typeText(typewriterOutput, line, runId, 62);
+                if (!finished) return;
+
+                const pauseTime = i === storyLines.length - 1 ? 2400 : 1450;
+                await sleep(pauseTime);
+                if (runId !== currentRunId) return;
+
+                if (i < storyLines.length - 1) {
+                    await eraseText(typewriterOutput, runId, 16);
+                    await sleep(300);
+                }
+            }
+
+            // الانتقال إلى قسم الوعود النهائي
+            await showPromisesSection(runId);
+        }
+
+        async function showPromisesSection(runId) {
+            switchScreen(storyScreen, promisesScreen);
+            await sleep(950);
+            if (runId !== currentRunId) return;
+
+            for (let i = 0; i < promiseCards.length; i++) {
+                if (runId !== currentRunId) return;
+
+                const card = document.createElement('div');
+                card.className = 'promise-card rounded-2xl p-5 sm:p-6 text-base sm:text-lg font-light leading-relaxed glow-text';
+                if (i === promiseCards.length - 1) {
+                    card.className += ' glow-rose font-normal';
+                }
+                card.textContent = promiseCards[i];
+                promisesContainer.appendChild(card);
+
+                // تأخير بسيط لتفعيل حركة الظهور التدريجي
+                await sleep(60);
+                card.classList.add('show');
+
+                await sleep(1100);
+            }
+
+            // إظهار زر إعادة الرحلة
+            finalActions.classList.remove('opacity-0');
+        }
+
+        startBtn.addEventListener('click', startJourney);
+        replayBtn.addEventListener('click', startJourney);
+
+        /* =========================================================
+           6. خلفية الذرات الذهبية والوردية المتطايرة
+           ========================================================= */
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+
+        class DustParticle {
+            constructor() {
+                this.reset(true);
+            }
+
+            reset(initial = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = initial ? Math.random() * canvas.height : canvas.height + 10;
+                this.radius = Math.random() * 1.6 + 0.4;
+                this.speedY = -(Math.random() * 0.25 + 0.08);
+                this.speedX = (Math.random() - 0.5) * 0.16;
+                this.alpha = Math.random() * 0.48 + 0.12;
+                this.pulseSpeed = Math.random() * 0.015 + 0.005;
+                this.phase = Math.random() * Math.PI * 2;
+                this.isRose = Math.random() > 0.45;
+            }
+
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.phase += this.pulseSpeed;
+
+                if (this.y < -10 || this.x < -10 || this.x > canvas.width + 10) {
+                    this.reset(false);
+                }
+            }
+
+            draw() {
+                const currentAlpha = this.alpha * (0.65 + 0.35 * Math.sin(this.phase));
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.isRose
+                    ? `rgba(232, 180, 184, ${currentAlpha})`
+                    : `rgba(243, 213, 181, ${currentAlpha})`;
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            resizeCanvas();
+            particles = [];
+            const count = Math.min(75, Math.floor((canvas.width * canvas.height) / 13500));
+            for (let i = 0; i < count; i++) {
+                particles.push(new DustParticle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (const p of particles) {
+                p.update();
+                p.draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.onload = function () {
+            initParticles();
+            animateParticles();
+        };
+    </script>
+</body>
+</html>
